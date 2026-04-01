@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>武院青力 · 智汇社区</title>
+    <meta name="description" content="大学生赋能社区治理移动端 H5 原型">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">高校 x 社区协同治理移动端</p>
+          <h1>武院青力 · 智汇社区</h1>
+        </div>
+        <button class="ghost-button" type="button" data-action="openSheet" data-sheet="request">发起服务</button>
+      </header>
+
+      <section class="hero-card" id="heroCard"></section>
+
+      <section class="role-switch" aria-label="角色切换">
+        <button class="role-pill is-active" type="button" data-role="resident">居民端</button>
+        <button class="role-pill" type="button" data-role="volunteer">志愿者端</button>
+        <button class="role-pill" type="button" data-role="community">社区端</button>
+      </section>
+
+      <main class="panel-stack">
+        <section class="panel is-active" id="homePanel"></section>
+        <section class="panel" id="servicesPanel"></section>
+        <section class="panel" id="activitiesPanel"></section>
+        <section class="panel" id="profilePanel"></section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="页面导航">
+      <button class="nav-item is-active" type="button" data-tab="home">
+        <span class="nav-kicker">01</span>
+        <span>首页</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="services">
+        <span class="nav-kicker">02</span>
+        <span>服务</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="activities">
+        <span class="nav-kicker">03</span>
+        <span>活动</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="profile">
+        <span class="nav-kicker">04</span>
+        <span>我的</span>
+      </button>
+    </nav>
+
+    <div class="sheet-layer hidden" id="requestSheet" aria-hidden="true">
+      <div class="sheet-mask" data-action="closeSheet"></div>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="requestSheetTitle">
+        <div class="sheet-head">
+          <div>
+            <p class="sheet-kicker">新建需求</p>
+            <h2 id="requestSheetTitle">提交社区服务请求</h2>
+          </div>
+          <button class="icon-button" type="button" data-action="closeSheet">关闭</button>
+        </div>
+
+        <form class="sheet-form" id="requestForm">
+          <label class="field">
+            <span>需求类型</span>
+            <select name="type" required>
+              <option value="数字助老">数字助老</option>
+              <option value="青心护苗">青心护苗</option>
+              <option value="健康守护">健康守护</option>
+              <option value="民生代办">民生代办</option>
+              <option value="网格隐患">网格隐患</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>需求标题</span>
+            <input type="text" name="title" maxlength="24" placeholder="例如：协助完成医保缴费" required>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>联系人</span>
+              <input type="text" name="resident" maxlength="12" placeholder="请输入姓名" required>
+            </label>
+            <label class="field">
+              <span>联系电话</span>
+              <input type="tel" name="contact" maxlength="11" placeholder="用于回访联系" required>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>期望时间</span>
+            <input type="text" name="preferredTime" maxlength="18" placeholder="例如：今天下午 3 点后" required>
+          </label>
+
+          <label class="field">
+            <span>详细说明</span>
+            <textarea name="description" rows="4" maxlength="120" placeholder="请简要说明需求场景、是否需要上门等信息" required></textarea>
+          </label>
+
+          <button class="primary-button wide" type="submit">提交并进入闭环</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="sheet-layer hidden" id="reviewSheet" aria-hidden="true">
+      <div class="sheet-mask" data-action="closeSheet"></div>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="reviewSheetTitle">
+        <div class="sheet-head">
+          <div>
+            <p class="sheet-kicker">服务反馈</p>
+            <h2 id="reviewSheetTitle">提交满意度评价</h2>
+          </div>
+          <button class="icon-button" type="button" data-action="closeSheet">关闭</button>
+        </div>
+
+        <form class="sheet-form" id="reviewForm">
+          <input type="hidden" name="requestId">
+
+          <div class="field">
+            <span>服务评分</span>
+            <div class="rating-grid">
+              <label class="rating-option">
+                <input type="radio" name="rating" value="5" checked>
+                <span>5 分<br>非常满意</span>
+              </label>
+              <label class="rating-option">
+                <input type="radio" name="rating" value="4">
+                <span>4 分<br>满意</span>
+              </label>
+              <label class="rating-option">
+                <input type="radio" name="rating" value="3">
+                <span>3 分<br>继续优化</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>反馈内容</span>
+            <textarea name="feedback" rows="4" maxlength="120" placeholder="可以写下服务响应速度、专业度或建议"></textarea>
+          </label>
+
+          <button class="primary-button wide" type="submit">提交评价</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
